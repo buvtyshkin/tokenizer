@@ -977,7 +977,10 @@ function renderMessageLine(id) {
     const u = mes?.extra?.[EXTRA_KEY];
     const tok = settings.showMessageTokens ? messageTokens(id) : null;
     if (!u && tok == null) return;
-    const $anchor = $mes.find('.mes_text').first();
+    // Below the text and the Story Vision 2 faces bar, which belongs with the text it marks.
+    const $text = $mes.find('.mes_text').first();
+    const $faces = $text.nextAll('.sv2-cards').first();
+    const $anchor = $faces.length ? $faces : $text;
     if ($anchor.length) $anchor.after(messageLineHtml(u, tok));
 }
 
